@@ -2,7 +2,7 @@
 
 **You own the skill's voice.**
 
-1. Use the **create-skill** skill (Cursor's built-in for authoring SKILL.md files).
+1. If the session lists a `skill-creator` skill, use it. Otherwise write the `SKILL.md` directly, in `.claude/skills/<name>/` for a project skill or `~/.claude/skills/<name>/` for a personal one.
 2. Validate the skill: frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve.
 3. Test cases if structural. Skip if subjective.
 4. Run **Opening a PR**.

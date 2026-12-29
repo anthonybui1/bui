@@ -13,10 +13,10 @@ const BUI = join(ROOT, "bui");
 const GUIDE = "docs/guide";
 const SETUP = join(BUI, "skills", "setup-bui", "SKILL.md");
 
-// Commands that ship with Cursor or Claude Code, not in this repository. Nothing here can verify them, so add a name
-// only after a public Cursor or Claude Code doc shows it.
-const EXTERNAL = new Set(["add-plugin", "autopilot", "create-skill", "in-cloud", "loop", "plugin"]);
-const RENAMED = new Map([["babysit", "autopilot"]]);
+// Commands that ship with Claude Code, not in this repository. Nothing here can verify them, so add a name only after a
+// public Claude Code doc shows it.
+const EXTERNAL = new Set(["loop", "plugin", "schedule", "simplify", "steward", "verify"]);
+const RENAMED = new Map();
 
 const SMALL = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
 const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
@@ -112,7 +112,7 @@ for (const [doc, body] of text) {
     }
   }
   for (const { 1: name, index } of body.matchAll(AGENT)) {
-    if (!agents.includes(name)) fail(doc, index, `names subagent_type "${name}", which bui/agents does not ship`);
+    if (!agents.includes(name.replace(/^bui:/, ""))) fail(doc, index, `names subagent_type "${name}", which bui/agents does not ship`);
   }
   for (const { 0: id, index } of body.matchAll(MODEL_ID)) {
     if (!setup.includes(id)) fail(doc, index, `names model ${id}, which setup-bui does not use`);
@@ -132,6 +132,21 @@ for (const playbook of playbooks) {
 }
 for (const agent of agents) {
   if (!readme.includes(`(./agents/${agent}.md)`)) problems.push(`README.md does not link agent ${agent}`);
+}
+
+// Skills send Claude to each other by relative link, so a broken one silently skips a step.
+const markdown = (dir) =>
+  readdirSync(join(BUI, dir), { withFileTypes: true }).flatMap((entry) => {
+    const path = posix.join(dir, entry.name);
+    if (entry.isDirectory()) return entry.name === "test" || entry.name === "node_modules" ? [] : markdown(path);
+    return entry.name.endsWith(".md") ? [path] : [];
+  });
+for (const path of [...markdown("skills"), ...markdown("agents")]) {
+  for (const [, href] of readFileSync(join(BUI, path), "utf8").replace(/```[\s\S]*?```/g, "").matchAll(LINK)) {
+    const target = href.split("#")[0];
+    if (!target || /^[a-z][a-z0-9+.-]*:/i.test(target)) continue;
+    if (!existsSync(join(BUI, posix.dirname(path), target))) problems.push(`${path} links to ${href}, which does not exist`);
+  }
 }
 
 const inDocs = new Set([...named.values()].flatMap((set) => [...set]));

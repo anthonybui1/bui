@@ -1,0 +1,24 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install test dependencies
+        run: npm install --no-save fast-check@4.5.3
+      - name: Check docs against the tree
+        run: node scripts/check-bui-docs.mjs
+      - name: Test skill scripts
+        run: node --disable-warning=ExperimentalWarning --test bui/skills/*/scripts/test/*.test.ts

@@ -4,15 +4,14 @@ In this page you install the plugin, pick which models bui uses, and run your fi
 
 ## Install the plugin
 
-In a Cursor chat, run:
+In Claude Code, run:
 
 ```text
-/add-plugin bui
+/plugin marketplace add anthonybui1/bui
+/plugin install bui@bui
 ```
 
-Cursor confirms the plugin is installed.
-
-In Claude Code, run `/plugin marketplace add anthonybui1/bui`, then `/plugin install bui@bui`. Claude Code prefixes plugin commands, so each command in this guide takes a `bui:` prefix there, such as `/bui:setup-bui`, which writes its model rule to `~/.claude/rules/bui-models.md`. The [Claude Code adapter](../harness/claude-code.md) covers the other differences.
+Claude Code prefixes plugin commands, so every bui command has a `bui:` prefix, such as `/bui:poteto-mode`.
 
 ## Pick your models
 
@@ -26,9 +25,9 @@ Run:
 
 The defaults are the same as the `large` budget. Code, prose, and judgment run on Opus at `xhigh` reasoning, and the review panels and swarm workers run at `high`. No role runs above `xhigh`. Outside a review panel, Fable runs only when you name it for a task or after two Opus runs of the same brief fail their check. `medium` lowers each role one level and `small` lowers it two, and both spend fewer tokens.
 
-You only override what you care about. A role with no line in the rule keeps the skill's default. To restore a default, delete that role's line. A rerun of `/bui:setup-bui` keeps any role whose model differs from the default. When a default changes, a rule written before the change still pins the old default until you run `/bui:setup-bui` again. That run replaces the old defaults it recognizes, tells you which, and keeps your other choices. To drop a pin it does not recognize, delete that role's line or the file first.
+You only override what you care about. A role with no line in the rule keeps the skill's default. To restore a default, delete that role's line. A rerun of `/bui:setup-bui` keeps the roles you changed.
 
-You might be wondering what happens if you use Auto. Set a role to `inherit` and bui omits the subagent `model` field, so the subagent inherits your parent chat model. Both values mean the same thing, and neither is a model slug. For a panel role the value is a list, and one subagent runs per entry, so the list length sets the panel size. Setup also configures `swarm workers`, the default model for every `/bui:swarm` worker unless a race names a model for each arm.
+Set a role to `inherit` and its subagents run on your session's model. For a panel role the value is a list, and one subagent runs per entry, so the list length sets the panel size. Setup also configures `swarm workers`, the default model for every `/bui:swarm` worker unless a race names a model for each arm.
 
 ## Accept the verification offers, or don't
 
@@ -40,7 +39,7 @@ If you're new to bui, say yes. An agent that can check its own work keeps going 
 
 Then setup offers once to generate a formal verification skill with [`/bui:create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md), unless the project already has one. Tests check the cases someone thought to write. A formal verification skill checks one key property of your code, such as "a job never runs twice at once", in every case within a stated scope. Say yes when your code has concurrency, retries, a state machine, or a parser, where a bug is costly and tests rarely reach the case that breaks. Otherwise say no, and run it later if that changes. [Verify and ship](./06-verify-and-ship.md#prove-a-property-with-a-formal-verification-skill) covers it.
 
-After setup, start a new chat. The model rule applies to new sessions.
+After setup, start a new session. The model rule applies to new sessions.
 
 ## Keep the cost in check
 
@@ -61,6 +60,6 @@ Pick something real but small, and describe it the way you'd describe it to a co
 
 Watch the task list. Its first items are the matched playbook's steps copied in, the Feature playbook for this prompt.
 
-From here you can type normal follow-ups. To keep `/bui:poteto-mode` on for the whole chat, pick it from the `/` menu with Option+Enter (Mac) or Alt+Enter (Windows) instead of Enter. That makes it a [Custom Mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode), which stays in context on every turn until you exit it. Custom Modes are available in the Agents Window and the CLI. Plain Enter attaches the skill to one message, and it fades as the chat moves on.
+From here you can type normal follow-ups. The skill stays in the conversation, but its pull fades as the chat grows, so start each new task with `/bui:poteto-mode`.
 
 Next: [Route work through `/bui:poteto-mode`](./02-poteto-mode.md).

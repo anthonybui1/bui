@@ -1,60 +1,45 @@
 ---
 name: setup-bui
-description: Configure which models bui uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /bui:setup-bui, "configure bui models", "bui budget", or changing bui's model choices.
+description: Configure which models bui uses per role and at what reasoning budget. Detects your available models and writes a rule that overrides the skill defaults. Use for /bui:setup-bui, "configure bui models", "bui budget", or changing bui's model choices.
 ---
 
 # Setup bui
 
-Write `~/.claude/rules/bui-models.md`, an always-applied rule that sets bui's model per role.
+Write `~/.claude/rules/bui-models.md`, which sets bui's model and effort per role. Claude Code loads every `.md` file in `~/.claude/rules/` into each new session.
 
 ## Steps
 
 ### 1. Detect available models
 
-Enumerate the model slugs you can pass to a `Agent` subagent in this session. That is the dependable source. If Cursor also exposes a models API or CLI that lists the user's entitled models, prefer it for completeness. If you cannot detect any, ask the user to paste the slugs they have access to. Never write a real slug you have not confirmed is available. The aliases `inherit` are always valid even though they are not detected slugs.
+The models are the values that the `Agent` tool's `model` field accepts, such as `opus`, `sonnet`, `haiku`, and `fable`, and the efforts are the values its `effort` field accepts. Never write a value the tool does not list. `inherit` is always valid and means the role runs on the session's model.
 
 ### 2. Load current state
 
-The default role-to-model mapping is the rule shape shown in step 5 below. If `~/.claude/rules/bui-models.md` already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from those defaults. A line whose role is not in step 5, such as `hardest tasks`, `architect runners`, `reflect tooling`, or `why investigators`, is from a retired role. Drop it.
-
-Older defaults put another Gemini model, then `gemini-4-neon-high`, in the panel seat. So in any rule, a `gemini-4-neon-high` entry, or a `gemini-4-*` entry other than `gemini-4-neon-*`, in a panel role (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`) is an old default. Each one becomes `sonnet high`. A Gemini 4 Neon entry at any other level is the user's choice and stays. Tell the user which entries you replaced.
-
-A rule without the `# defaults: 3` line comes from an older setup. That setup wrote a line for every role, so some of its values are old defaults, not choices. Before step 3, replace these values:
-
-- An `arena cross-judge pool` list of exactly one `claude-fable-*` entry, one `claude-opus-*` entry, and one `gemini-*` entry, in any order, takes the role's step 5 list. Fable and Opus are one vendor, so the Fable entry could judge only where the Opus entry also could.
-- A `# budget: unlimited` line becomes `large`, because no role runs above `xhigh`.
-- If the rule has no `# defaults: 2` line either, an old slug is one that matches `grok-*`. An old slug in `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, or `swarm workers` takes the role's step 5 default. In a panel role (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`), a list of exactly one `claude-opus-*` entry and one old slug, in either order, takes the role's step 5 list. In any other list, each old slug becomes `opus high`.
-
-Every other value is the user's choice and stays, including an old slug in any other role and every `inherit` value. Tell the user which values you replaced.
+If `~/.claude/rules/bui-models.md` exists, read it and treat its `# budget` line and its role values as the current choices. Drop a line whose role is not in step 5, and tell the user. Otherwise start from the step 5 defaults.
 
 ### 3. Budget, map, and confirm
 
-**(a) Ask for a budget.** Prefer AskUserQuestion over free text. Offer these three options with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the skill defaults.
+**(a) Ask for a budget.** Use `AskUserQuestion`. Offer these three options with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the skill defaults.
 
 - `large — xhigh reasoning`
 - `medium — high reasoning`
 - `small — medium reasoning`
 
-**(b) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by family, list, or alias (`inherit`). Families are the ones Phase A of the [**arena**](../arena/SKILL.md) skill defines, so Fable is its own family. Each role has a target effort, which is its default's effort moved by the budget. `large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Most defaults are at `xhigh`, and each budget label names where those land. Set the effort token of every real slug in the role, panel entries included, to the role's target. The effort token is the last token, or the one before a trailing `fast`. If the result is not a detected slug, use the same family's detected slug with the highest effort at or below the target, else mark the role as needing a choice. `inherit` do not change. So `medium` turns `opus xhigh` into `opus high` and `opus high` into `opus medium`, and `small` turns them into `opus medium` and `opus low`. Opus always runs its `-fast` slug, so every Opus value ends in `-fast`. Fable and Gemini have no fast slug, so never write one. Gemini 4 Neon slugs run from `low` to `xhigh` with no `max` or `fast` slug, so its seat runs at `sonnet high`, its top slug. A Gemini 4 Neon entry in a panel role takes its own target, `xhigh` moved by the budget, so `large` keeps `sonnet high`, `medium` writes `gemini-4-neon-high`, and `small` writes `gemini-4-neon-medium`.
+**(b) Apply it.** Start from the step 5 defaults, and on a re-run keep any role the user changed to another model, list, or `inherit`. `large` keeps each role's default effort, `medium` lowers it one step, and `small` lowers it two, on the ladder `xhigh` > `high` > `medium` > `low`. A role at the bottom stays there. So `medium` turns `opus xhigh` into `opus high` and `opus high` into `opus medium`. `inherit` does not change. No role runs above `xhigh`.
 
-**(c) Show the roles and confirm.** Show every role with its model, marking any real slug not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models at `xhigh` or below plus `inherit` (both mean: this role runs on the parent chat model, which is how Auto users stay on Auto) as the options. Prefer AskUserQuestion over free text. For panel roles (arena runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values from a vendor other than the parent's, in list order, so order it by preference. Fable and the other Claude models are one vendor. An `inherit` value never judges. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+**(c) Show the roles and confirm.** Show every role with its value. Use `AskUserQuestion` to ask whether to accept them or change specific roles, offering the detected models and `inherit`. `arena runners` and `interrogate reviewers` are lists, and one subagent runs per entry, so the length sets the count. `arena cross-judge pool` is a list in order of preference, and Arena runs one judge, the first entry that is not the session's own model. `swarm workers` is the model for every worker unless a race names one per arm.
 
 ### 4. Validate
 
-Every real slug written must be in the detected set and at `xhigh` or below. `inherit` always pass. If a chosen real slug is not available, stop and ask again.
+Every value is `inherit` or `<model> <effort>` with a model and an effort from step 1, at `xhigh` or below. If one is not, stop and ask again.
 
 ### 5. Write the rule
 
-Write `~/.claude/rules/bui-models.md` with `alwaysApply: true`, the `# defaults: 3` line, a `# budget` line with the chosen label and the effort that label names, and one line per role, using the same labels poteto-mode uses. Overwrite the whole file so re-runs stay idempotent. Shape:
+Overwrite the whole file, so re-runs stay idempotent. Write no frontmatter. Never put the role lines in `CLAUDE.md`. Shape:
 
 ```
----
-description: bui per-role model choices (overrides skill defaults)
-alwaysApply: true
----
-# bui model configuration. One line per role. Delete a line to fall back to the skill default.
-# `inherit` as a value: the role runs on the parent chat model (omit Task `model` and spawn `general-purpose`). Alias entries in a panel list still count toward its fan-out.
-# defaults: 3
+# bui model configuration. One line per role, as `<model> <effort>`. Delete a line to fall back to the skill default.
+# `inherit` as a value: the role runs on the session's model (omit the Agent tool's `model` and `effort`).
 # budget: large (xhigh)
 feature, refactoring: opus xhigh
 bug-fix: opus xhigh

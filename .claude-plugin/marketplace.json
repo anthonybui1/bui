@@ -1,0 +1,14 @@
+{
+  "name": "bui",
+  "owner": {
+    "name": "Anthony Bui"
+  },
+  "description": "Rigorous agent workflows for Claude Code, for writing less but higher quality code. A fork of pstack by Lauren Tan.",
+  "plugins": [
+    {
+      "name": "bui",
+      "source": "./bui",
+      "description": "Rigorous agent workflows for Claude Code, for writing less but higher quality code. A fork of pstack by Lauren Tan."
+    }
+  ]
+}

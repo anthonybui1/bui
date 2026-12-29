@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="A red and white buoy floating on the sea">
+  <defs>
+    <clipPath id="tower"><path d="M218 176h76l40 170H178z"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="#BFE6F5"/>
+  <path d="M0 356q32-24 64 0t64 0 64 0 64 0 64 0 64 0 64 0 64 0V512H0z" fill="#4FA3C7"/>
+  <g transform="rotate(7 256 400)" stroke="#12324A" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M190 82q-22 28 0 56M322 82q22 28 0 56M158 66q-36 44 0 88M354 66q36 44 0 88" fill="none" stroke="#F2A81D"/>
+    <path d="M232 144v-26a24 24 0 0 1 48 0v26z" fill="#FFD34E"/>
+    <rect x="206" y="144" width="100" height="32" rx="8" fill="#12324A"/>
+    <g clip-path="url(#tower)" stroke="none">
+      <rect x="160" y="170" width="192" height="180" fill="#E5402F"/>
+      <rect x="160" y="232" width="192" height="58" fill="#FFF8EC"/>
+    </g>
+    <path d="M218 176h76l40 170H178z" fill="none"/>
+    <rect x="116" y="340" width="280" height="84" rx="42" fill="#FFD34E"/>
+  </g>
+  <path d="M0 408q32-26 64 0t64 0 64 0 64 0 64 0 64 0 64 0 64 0V512H0z" fill="#1F6F99"/>
+  <path d="M0 460q32-22 64 0t64 0 64 0 64 0 64 0 64 0 64 0 64 0V512H0z" fill="#14506F"/>
+</svg>
