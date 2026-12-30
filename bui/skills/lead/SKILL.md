@@ -56,7 +56,8 @@ When a bug has left wrong records behind, report which ones. Repairing them is a
 ## Pull requests
 
 - Keep each PR under 1,000 changed lines unless there is no good way to split it. Put up a change that needs several as a stack. Merging one PR in a stack can also merge those below it.
-- Put the proof in the PR before you ask for a review: before and after results for money and data changes, checked against real records where possible, and [pr-evidence](../pr-evidence/SKILL.md) for screens. Show totals or made-up ids, never customer data.
+- Open every description with why the change is needed, and keep it short, as [pr-evidence](../pr-evidence/SKILL.md) describes. If one has no convincing why, recommend that the owner close or park it.
+- Put the proof in the PR before you ask for a review: before and after results for money and data changes, checked against real records where possible, and captioned pictures for screens. Show totals or made-up ids, never customer data.
 - Have an agent that didn't write the change try to break it. That is not a human approval.
 - The owner reviews first. Ask nobody else until the owner approves. Open the PR as a draft if opening it would ask other reviewers.
 - Ask each reviewer once. Keep an approval when the code changes later.

@@ -73,7 +73,7 @@ Two special cases have their own generators. A skill that must drive your app an
 
 ## Write docs to a standard with `/bui:technical-writing`
 
-Skills aren't the only prose you ship. For docs, RFCs, readmes, PR descriptions, and commit messages:
+Skills aren't the only prose you ship. For docs, RFCs, readmes, and commit messages:
 
 ```text
 /bui:technical-writing review the readme changes
