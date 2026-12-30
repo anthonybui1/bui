@@ -58,6 +58,7 @@ The default answer is `/bui:poteto-mode`, which runs most of the others when its
 | The user wants to | Skill |
 |---|---|
 | Do any non-trivial task with rigor | [`/bui:poteto-mode`](../poteto-mode/SKILL.md) |
+| Hand over a whole session's work to an assistant that delegates each task and remembers what it learns in a wiki | [`/bui:ea`](../ea/SKILL.md) |
 | Check that the agent understood their goal and the problem before it starts | [`/bui:in-your-own-words`](../in-your-own-words/SKILL.md) |
 | Get a prompt rewritten deeper, not bigger, before sending it: what a top professional would add, their raw material and methods, and an outside check. It returns the prompt and doesn't do the task | [`/bui:sharpen`](../sharpen/SKILL.md) |
 | Learn the expert words for what they're building, including words borrowed from neighboring fields, with every cited source checked, and get their description rewritten with them | [`/bui:reframe`](../reframe/SKILL.md) |
