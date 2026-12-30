@@ -21,6 +21,7 @@ Put the pull request rules below in each kickoff, and say that they override `wo
 - Look for an existing ticket or design doc and reuse it. If it's unclear whether one fits, ask the owner.
 - For a new or changed screen, show the owner mocks. Get their approval before you ask anyone to review the PR.
 - Prefer a design that needs no extra step from its users. Automate what you can, and design for scale.
+- List in the plan each thing a person must do, type or decide, and say why it can't be automatic. If the worry is a wrong guess, make the guess accurate and easy to undo.
 - State what you will see in production when the change works.
 - Say in the plan which checks from the table below apply, and why.
 
