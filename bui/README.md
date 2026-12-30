@@ -142,6 +142,7 @@ it works well with claude code's built-in `/loop`, which keeps a run going for h
 | [`/bui:statechart`](./skills/statechart/SKILL.md) | someone who owns the behavior or proof needs to see it, not read a spec. checks a tla+ model or a lean 4 proof, draws it as mermaid, marks each rule break or unproven gap, and gives the shortest path to each one. |
 | [`/bui:unslop`](./skills/unslop/SKILL.md) | you're cleaning up writing. removes AI tells. |
 | [`/bui:bro`](./skills/bro/SKILL.md) | you want the last message restated in plain human language, no jargon. |
+| [`/bui:pr-evidence`](./skills/pr-evidence/SKILL.md) | your pr changes a screen and reviewers should see that it works. captioned screenshots, a sharp recording with subtitles, and how to get both into the description. |
 | [`/bui:technical-writing`](./skills/technical-writing/SKILL.md) | layered doc standard (Diátaxis + Google developer style + STE + Global English) for docs, RFCs, readmes, PR descriptions, commit messages. |
 
 </details>
