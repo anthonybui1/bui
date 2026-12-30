@@ -16,6 +16,7 @@ Put the pull request rules below in each kickoff, and say that they override `wo
 
 ## Before building
 
+- Ask why until the reason holds up. Name the problem, who has it, and what happens if nobody builds this. The reason must fit the owner's current goals and their long-term ones. If it fits only one, or you can't tell, say so and recommend what to do before you build.
 - Confirm who asked for this or will use it, what already covers it, and whether it adds a step for the people who will use it. If nobody needs it now, propose it and don't build it.
 - Look for an existing ticket or design doc and reuse it. If it's unclear whether one fits, ask the owner.
 - For a new or changed screen, show the owner mocks. Get their approval before you ask anyone to review the PR.
