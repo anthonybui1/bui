@@ -2,7 +2,7 @@
 
 bui is a claude code plugin for writing less, but higher quality code. if you want to go fast, go deep first.
 
-it is a fork of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan ([poteto](https://x.com/poteto)), who wrote the skills, principles, and playbooks it starts from. `poteto-mode` and `poteto-agent` keep their names. pstack is built for cursor. bui is built for claude code, and runs on claude models.
+it is a fork of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan ([poteto](https://x.com/poteto)), who wrote the skills, principles, and playbooks it starts from. `poteto-mode` and `poteto-agent` keep their names. the [`ea`](./skills/ea/SKILL.md) skill is adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/in-progress/ea). pstack is built for cursor. bui is built for claude code, and runs on claude models.
 
 **go deep on one agent, then parallelize.** when you can trust one agent to write good, verifiable code, you can run several at once with confidence. start them with `/bui:poteto-mode`, and they apply the same engineering principles to their work.
 
@@ -109,6 +109,7 @@ it works well with claude code's built-in `/loop`, which keeps a run going for h
 |---|---|
 | [`/bui:poteto-mode`](./skills/poteto-mode/SKILL.md) | default entry point for any non-trivial task. |
 | [`/bui:poteto-help`](./skills/poteto-help/SKILL.md) | you're new to bui, or unsure which skill, playbook, or principle fits. finds out what you're trying to do, answers that part, and hands you a prompt to type. runs only when you type `/bui:poteto-help`. |
+| [`/bui:ea`](./skills/ea/SKILL.md) | you want an executive assistant for a whole session. hands each task to a subagent, keeps what it learns in a wiki the next session can read, and leaves decisions to you. runs only when you type `/bui:ea`. |
 | [`/bui:in-your-own-words`](./skills/in-your-own-words/SKILL.md) | you want the agent to play back your goal and the problem before it starts. runs only when you type `/bui:in-your-own-words`. |
 | [`/bui:sharpen`](./skills/sharpen/SKILL.md) | you want a prompt made deeper, not bigger, before you send it: what a top professional would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. hands back the rewritten prompt, which asks the agent to prototype any choice an experiment can settle and leaves product and preference choices to you. doesn't do the task. runs only when you type `/bui:sharpen`. |
 | [`/bui:reframe`](./skills/reframe/SKILL.md) | you can't name what you're building, so you can't ask an agent for it clearly. starts from your files and your own words. if they could describe more than one problem, it lists the two or three it could be, with the sign that tells each apart, and picks the likeliest. then it gives 8 to 12 expert terms ranked by how much they'd change what you build, each tied to the part of your description it names and to a real project whose link it checked. borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, says where each analogy breaks, then rewrites your description with the new words. runs only when you type `/bui:reframe`. |
