@@ -1,11 +1,42 @@
 ---
 name: pr-evidence
-description: "Show in a pull request description that a screen change works, with captioned screenshots and a sharp, subtitled recording. Use when a PR changes a screen, or for /pr-evidence."
+description: "Write a short pull request description that opens with why the change is needed and proves that it works, with captioned screenshots and a sharp, subtitled recording for screens. Use when opening or updating a PR, or for /pr-evidence."
 ---
 
 # PR evidence
 
-A change to a screen needs captioned screenshots in the PR description itself. If it has steps, such as a click, a form or a save, it also needs a recording with subtitles. A change with no screen says "No screen change."
+## Write the description
+
+Someone new to the work should understand it in one read, in under a minute. If the repo has a template, keep its headings and put the why first under the first one.
+
+```markdown
+**Why:** Library members only learn that a book is due by logging in. In March, 40 of 90 late members told the desk they had forgotten. [Request](link).
+
+**What changes:** Members get an email two days before a book is due. It is off until we turn on the flag.
+
+**How do you know this works?** Pictures or a before and after first, then up to four results.
+
+**Not checked:** members with two email addresses.
+
+<details><summary>More detail</summary>
+
+Edge cases, commands, and links to long tables and design docs.
+
+</details>
+```
+
+- **Open with why.** Say in 1 to 3 sentences who has the problem, what happens today and what it costs. Use one real number or event if there is one, never an invented one, and link the request.
+- "Needed for the next part" is not a why. For one part of a stack, give the why of the whole feature, then what this part does for it.
+- If you can't find a convincing why, don't dress it up. Recommend to the owner that you close or park the PR, and say why.
+- Report results, such as "40 of 40 old loans got the right date", not the names of tests. Say plainly what was not checked. Never include customer data.
+- Keep it to 200 words outside `<details>`, not counting pictures and captions. A migration, flag, merge order or risk that a reviewer must know stays in view.
+- Leave out notes on your process and approvals. Name a merge order or a merge blocker only when a reviewer must act on it.
+
+Then give only the title and description, with its pictures, to a fresh agent that knows nothing about the work. Ask why the change is needed, what changes, and what convinces it. If it can't answer, fix the description. If the why itself is weak, recommend closing or parking the PR.
+
+## Show the evidence
+
+A change to a screen needs captioned screenshots in the PR description itself. If it has steps, such as a click, a form or a save, it also needs a recording with subtitles. A change with no screen says "No screen change." next to its results.
 
 ## Prepare the page
 
