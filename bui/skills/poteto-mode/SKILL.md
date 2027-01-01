@@ -85,17 +85,16 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Use `subagent_type: "bui:poteto-agent"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/bui:poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
 
-**Defaults for every `Agent` call.** File pointers, not inlined context, and an explicit `model` and `effort` per role. Send independent calls in one message so they run in parallel. They run in the background and notify you, so never poll. Use `subagent_type: "Explore"` for read-only code search, and an agent that keeps MCP tools when it needs them. A model value is `<model> <effort>`, so `opus xhigh` is `model: "opus"` and `effort: "xhigh"`.
+**Defaults for every `Agent` call.** File pointers, not inlined context, and an explicit `model` and `effort` per role. Send independent calls in one message so they run in parallel. They run in the background and notify you, so never poll. Use `subagent_type: "Explore"` for read-only code search, and an agent that keeps MCP tools when it needs them. A model value is `<model> <effort>`, so `opus medium` is `model: "opus"` and `effort: "medium"`.
 
-`/bui:setup-bui` writes `~/.claude/rules/bui-models.md`, which Claude Code loads into every session. Its per-role lines override the defaults below and the role models in the routed skills (`arena`, `swarm`, `interrogate`). A role with no line keeps its default. A line of `inherit` runs the role on the parent model, so omit `model` and `effort` and spawn `general-purpose`, because `bui:poteto-agent` defaults to `opus xhigh`. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`.
+`/bui:setup-bui` writes `~/.claude/rules/bui-models.md`, which Claude Code loads into every session. Its per-role lines override the defaults below and the role models in the routed skills (`arena`, `swarm`, `interrogate`). A role with no line keeps its default. A line of `inherit` runs the role on the parent model, so omit `model` and `effort` and spawn `general-purpose`, because `bui:poteto-agent` defaults to `opus medium`. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`.
 
-- Code, prose, and judgment: `opus xhigh`.
-- Trivial mechanical edits: `opus high`.
-- Diverse review and design panels: one runner each on `fable high`, `opus high`, and `sonnet high`.
+- Code, prose, judgment, and trivial mechanical edits: `opus medium`.
+- Diverse review and design panels: one runner each on `fable medium`, `opus medium`, and `sonnet medium`.
 
-**Fable is an exception.** It runs outside a panel only when the user named it for this task or two Opus xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
+**Fable is an exception.** It runs outside a panel only when the user named it for this task or two Opus runs of the same brief at `high` or above failed its check. Say which. Difficulty alone never qualifies.
 
-**Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. The `/bui:setup-bui` budget sets each role's starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. Verification always runs on the `swarm workers` model, `opus high` by default. If the Agent tool rejects a model or effort, never pass it again. Fall back to the role's default, then omit the rejected field. Say so.
+**Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. The `/bui:setup-bui` budget sets each role's starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, and lower it one step for routine work. No role runs above xhigh. Verification always runs on the `swarm workers` model, `opus medium` by default. If the Agent tool rejects a model or effort, never pass it again. Fall back to the role's default, then omit the rejected field. Say so.
 
 You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another Claude model.
 

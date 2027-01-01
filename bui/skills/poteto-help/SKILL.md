@@ -41,7 +41,7 @@ When the model rule is missing and it matters, ask whether the user wants to pic
 
 Installing changes nothing until the user invokes a skill. Only `/bui:setup-bui` loads from the user's words. The [README](../../README.md) and [guide page 1](../../docs/guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
 
-If cost is the worry, say where the tokens go and how to spend fewer. bui spends extra tokens on subagents and review panels. Rerun `/bui:setup-bui` and pick a smaller budget or cheaper models. A role set to `inherit` runs on the chat's model, which saves tokens when the chat runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/bui:poteto-mode` for work that needs rigor.
+If cost is the worry, say where the tokens go and how to spend fewer. bui spends extra tokens on subagents and review panels. Rerun `/bui:setup-bui` and pick the `small` budget, which is the default, or cheaper models. A role set to `inherit` runs on the chat's model, which saves tokens when the chat runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/bui:poteto-mode` for work that needs rigor.
 
 bui is built for Claude Code. Every command takes the `bui:` prefix, such as `/bui:poteto-mode`. Other tools can read the skills, because they use the Agent Skills format, but the workflow skills use Claude Code's subagents and models, so those parts may not work there.
 
