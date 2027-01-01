@@ -14,7 +14,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners from the `arena runners` line in `~/.claude/rules/bui-models.md`, by default `fable high`, `opus high`, and `sonnet high`. An `inherit` entry is the parent model, so omit `model` and spawn `general-purpose`. If the Agent tool rejects a model, drop the seat, keep at least two runners, and say so. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per the Subagents section of the [**poteto-mode**](../poteto-mode/SKILL.md) skill.
+3. Pick the runners from the `arena runners` line in `~/.claude/rules/bui-models.md`, by default `fable medium`, `opus medium`, and `sonnet medium`. An `inherit` entry is the parent model, so omit `model` and spawn `general-purpose`. If the Agent tool rejects a model, drop the seat, keep at least two runners, and say so. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per the Subagents section of the [**poteto-mode**](../poteto-mode/SKILL.md) skill.
 4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the [**separate-before-serializing-shared-state**](../principle-separate-before-serializing-shared-state/SKILL.md) principle skill.
 
 ## Phase B: Fan out
@@ -25,7 +25,7 @@ If a candidate produces no output, proceed with N-1 and note the dropout.
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, spawn one judge, told not to edit files, from the `arena cross-judge pool` line in `~/.claude/rules/bui-models.md`, by default `opus high`, `sonnet high`. The judge is never the parent's own model, so use the first entry that differs from it. If you do not know the parent's model, use the first entry and say that the check did not run. If the Agent tool rejects a model, use the next entry or skip the judge, and say so. Every judge is a Claude model and may share a blind spot with the candidates, so let evidence from a run outrank its score. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
+After all Phase B candidates complete, spawn one judge, told not to edit files, from the `arena cross-judge pool` line in `~/.claude/rules/bui-models.md`, by default `opus medium`, `sonnet medium`. The judge is never the parent's own model, so use the first entry that differs from it. If you do not know the parent's model, use the first entry and say that the check did not run. If the Agent tool rejects a model, use the next entry or skip the judge, and say so. Every judge is a Claude model and may share a blind spot with the candidates, so let evidence from a run outrank its score. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
 
 ## Phase D: Pick a base
 

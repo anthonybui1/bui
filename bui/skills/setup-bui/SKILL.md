@@ -19,13 +19,19 @@ If `~/.claude/rules/bui-models.md` exists, read it and treat its `# budget` line
 
 ### 3. Budget, map, and confirm
 
-**(a) Ask for a budget.** Use `AskUserQuestion`. Offer these three options with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the skill defaults.
+**(a) Ask for a budget.** Use `AskUserQuestion`. Offer these three options with these exact labels, and name the current budget when the rule records one. With no rule, say that `small` matches the skill defaults.
 
 - `large — xhigh reasoning`
 - `medium — high reasoning`
 - `small — medium reasoning`
 
-**(b) Apply it.** Start from the step 5 defaults, and on a re-run keep any role the user changed to another model, list, or `inherit`. `large` keeps each role's default effort, `medium` lowers it one step, and `small` lowers it two, on the ladder `xhigh` > `high` > `medium` > `low`. A role at the bottom stays there. So `medium` turns `opus xhigh` into `opus high` and `opus high` into `opus medium`. `inherit` does not change. No role runs above `xhigh`.
+**(b) Apply it.** Start from the step 5 defaults, and on a re-run keep any role the user changed to another model, list, or `inherit`. Then set every role's effort from this table. `inherit` does not change. No role runs above `xhigh`.
+
+| Budget | Code roles, `judgment and prose` | `arena runners`, `arena cross-judge pool`, `swarm workers`, `interrogate reviewers` |
+| --- | --- | --- |
+| `large` | `xhigh` | `high` |
+| `medium` | `high` | `medium` |
+| `small` (the defaults) | `medium` | `medium` |
 
 **(c) Show the roles and confirm.** Show every role with its value. Use `AskUserQuestion` to ask whether to accept them or change specific roles, offering the detected models and `inherit`. `arena runners` and `interrogate reviewers` are lists, and one subagent runs per entry, so the length sets the count. `arena cross-judge pool` is a list in order of preference, and Arena runs one judge, the first entry that is not the session's own model. `swarm workers` is the model for every worker unless a race names one per arm.
 
@@ -40,16 +46,16 @@ Overwrite the whole file, so re-runs stay idempotent. Write no frontmatter. Neve
 ```
 # bui model configuration. One line per role, as `<model> <effort>`. Delete a line to fall back to the skill default.
 # `inherit` as a value: the role runs on the session's model (omit the Agent tool's `model` and `effort`).
-# budget: large (xhigh)
-feature, refactoring: opus xhigh
-bug-fix: opus xhigh
-perf-issue: opus xhigh
-hillclimb: opus xhigh
-judgment and prose: opus xhigh
-arena runners: fable high, opus high, sonnet high
-arena cross-judge pool: opus high, sonnet high
-swarm workers: opus high
-interrogate reviewers: fable high, opus high, sonnet high
+# budget: small (medium)
+feature, refactoring: opus medium
+bug-fix: opus medium
+perf-issue: opus medium
+hillclimb: opus medium
+judgment and prose: opus medium
+arena runners: fable medium, opus medium, sonnet medium
+arena cross-judge pool: opus medium, sonnet medium
+swarm workers: opus medium
+interrogate reviewers: fable medium, opus medium, sonnet medium
 ```
 
 ### 6. Confirm

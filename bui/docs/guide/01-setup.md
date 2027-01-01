@@ -23,7 +23,7 @@ Run:
 
 [`/bui:setup-bui`](../../skills/setup-bui/SKILL.md) detects the models you have access to, asks for a reasoning budget, shows you each role (code delegates, judgment, the review panels), and asks what you want. Answer the questions. It writes `~/.claude/rules/bui-models.md`, a small rule every bui skill reads.
 
-The defaults are the same as the `large` budget. Code, prose, and judgment run on Opus at `xhigh` reasoning, and the review panels and swarm workers run at `high`. No role runs above `xhigh`. Outside a review panel, Fable runs only when you name it for a task or after two Opus runs of the same brief fail their check. `medium` lowers each role one level and `small` lowers it two, and both spend fewer tokens.
+The defaults are the same as the `small` budget. Code, prose, judgment, and swarm workers run on Opus at `medium` reasoning, and the review panels mix Fable, Opus, and Sonnet at `medium`. No role runs above `xhigh`. Outside a review panel, Fable runs only when you name it for a task or after two Opus runs of the same brief fail their check. The `medium` budget raises code, prose, and judgment to `high`. `large` raises them to `xhigh`, and the panels and swarm workers to `high`. Both spend more tokens.
 
 You only override what you care about. A role with no line in the rule keeps the skill's default. To restore a default, delete that role's line. A rerun of `/bui:setup-bui` keeps the roles you changed.
 
@@ -45,7 +45,7 @@ After setup, start a new session. The model rule applies to new sessions.
 
 bui spends extra tokens on subagents and review panels. That's the price of the rigor. To spend fewer:
 
-- Rerun `/bui:setup-bui` and pick a smaller reasoning budget or cheaper models. A strong model in the main chat with cheaper, faster models in the code roles is a good split.
+- Rerun `/bui:setup-bui` and pick the `small` reasoning budget, if you chose a larger one, or cheaper models. A strong model in the main chat with cheaper, faster models in the code roles is a good split.
 - Set a role to `inherit` so it runs on the chat's own model.
 - Shorten a panel list. Each entry runs one subagent.
 - Save `/bui:poteto-mode` for work that needs rigor. A small, obvious edit doesn't.
